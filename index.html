@@ -573,12 +573,14 @@ function hitungKeluarga() {
         p_makan = 0.60;     // 60%
         p_nonMakan = 0.20;  // 30%
         p_internet = 0.15;  // 15%
+        tambah = 500000;
         document.getElementById("labelMakanMinggu").innerHTML = "pengeluaran makan seminggu";
         document.getElementById("labelInternet").innerHTML = "pengeluaran internet sebulan";
     } else {
         p_makan = 0.40;     // 40%
         p_nonMakan = 0.30;  // 30%
         p_internet = 0.25;  // 25%
+        tambah = 1000000;
         document.getElementById("labelMakanMinggu").innerHTML = "pengeluaran makan seminggu";
         document.getElementById("labelInternet").innerHTML = "pengeluaran internet sebulan";
     }
@@ -589,7 +591,7 @@ function hitungKeluarga() {
     let nonMakan = (pendapatan - listrik) * p_nonMakan + listrik;
     let internet = nonMakan * p_internet;
     let sisaKeluarga = pendapatan - listrik - makanBulan - nonMakan;
-    let nonMakanYear = nonMakan * 12;
+    let nonMakanYear = nonMakan * 12 + tambah;
 
     // Tampilkan data ke UI
     const resultDiv = document.getElementById("hasilKeluarga");
