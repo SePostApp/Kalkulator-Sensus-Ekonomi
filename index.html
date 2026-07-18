@@ -588,7 +588,7 @@ function hitungKeluarga() {
     // Eksekusi Rumus Matematika
     let makanMinggu = (pendapatan * p_makan) / 4;
     let makanBulan = makanMinggu * 4; 
-    let nonMakan = (pendapatan - listrik) * p_nonMakan + listrik;
+    let nonMakan = (pendapatan - listrik) * p_nonMakan;
     let internet = nonMakan * p_internet;
     let sisaKeluarga = pendapatan - listrik - makanBulan - nonMakan;
     let nonMakanYear = nonMakan * 12 + tambah;
