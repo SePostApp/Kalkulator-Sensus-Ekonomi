@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Estimasi Usaha & Keluarga</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    padding: 16px;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.header h1 {
+    font-size: 22px;
+    color: #0f172a;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.creator {
+    display: inline-block;
+    font-size: 11px;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+/* Navigasi Tab Modern */
+.tabs {
+    display: flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.tab-btn {
+    flex: 1;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    box-shadow: none;
+    margin-top: 0;
+}
+
+.tab-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #475569;
+}
+
+input, select {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1.5px solid #e2e8f0;
+    outline: none;
+    background: #ffffff;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #0f172a;
+    transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
+    background: #fff;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+.btn-hitung {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 12px;
+    background: #0ea5e9;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+    margin-top: 8px;
+}
+
+.btn-hitung:active {
+    background: #0284c7;
+    transform: scale(0.98);
+}
+
+.result {
+    display: none;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 2px dashed #e2e8f0;
+}
+
+.total {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    border-radius: 16px;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.total.warning {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+}
+
+.total.success-gradient {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.total small {
+    font-size: 11px;
+    opacity: 0.9;
+    font-weight: 600;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.total h2 {
+    font-size: 26px;
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+.item-wrapper {
+    margin-bottom: 14px;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #f1f5f9;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.item.no-margin {
+    margin-bottom: 0;
+}
+
+.item span {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.item b {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.info {
+    margin-top: 20px;
+    background: #f0f9ff;
+    border-left: 4px solid #0ea5e9;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.info.danger-info {
+    border-left-color: #ef4444;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.info b {
+    color: #0f172a;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.chart-container {
+    position: relative;
+    margin-top: 24px;
+    width: 100%;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Estimasi Finansial</h1>
+        <p>kalkulator otomatis usaha dan keluarga</p>
+        <span class="creator">By Seseomi</span>
+    </div>
+
+    <!-- Pilihan Tab -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('usaha')">Usaha</button>
+        <button class="tab-btn" onclick="switchTab('keluarga')">Keluarga</button>
+    </div>
+
+    <!-- TAB 1: ESTIMASI USAHA -->
+    <div id="tab-usaha" class="tab-content active">
+        <div class="form-group">
+            <label>Laba Sehari</label>
+            <input type="number" id="laba" inputmode="numeric" placeholder="Contoh: 150000">
+        </div>
+
+        <div class="form-group">
+            <label>Jenis Usaha</label>
+            <select id="jenis">
+                <option>Produksi</option>
+                <option>Pedagang</option>
+                <option>Jasa</option>
+                <option>Pertanian</option>
+                <option>Peternakan</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Jumlah Karyawan</label>
+            <input type="number" id="karyawan" inputmode="numeric" value="0">
+        </div>
+
+        <div class="form-group">
+            <label>Gaji Rata-rata Sebulan per Orang</label>
+            <input type="number" id="gaji" inputmode="numeric" value="0" placeholder="Contoh: 2000000">
+        </div>
+
+        <button class="btn-hitung" onclick="hitungUsaha()">Hitung Estimasi Usaha</button>
+
+        <div class="result" id="hasilUsaha">
+            <div class="total" id="totalBoxUsaha">
+                <small id="labaTitle">Estimasi Laba Bersih Tahunan</small>
+                <h2 id="labaBersihRiilDisplay">Rp0</h2>
+            </div>
+
+            <div class="item" style="padding: 10px 4px; font-size: 14px; border-bottom: 1px solid #f1f5f9; margin-bottom: 12px;">
+                <span style="font-weight: 600; color: #475569;">Total Pendapatan</span>
+                <b id="omzet" style="color: #2563eb; font-size: 15px;">Rp0</b>
+            </div>
+
+            <div class="item-wrapper">
+                <div class="item no-margin">
+                    <span>Biaya Gaji Karyawan</span>
+                    <b id="gajiTotal">Rp0</b>
+                </div>
+            </div>
+            
+            <div class="item-wrapper">
+                <div class="item no-margin">
+                    <span>Biaya Prosentase Produksi</span>
+                    <b id="produksi">Rp0</b>
+                </div>
+            </div>
+
+            <div class="item-wrapper">
+                <div class="item no-margin">
+                    <span>Biaya Pembelian</span>
+                    <b id="beli">Rp0</b>
+                </div>
+            </div>
+
+            <div class="item-wrapper">
+                <div class="item no-margin">
+                    <span>Biaya Operasional (Non-Gaji)</span>
+                    <b id="operasional">Rp0</b>
+                </div>
+            </div>
+
+            <div class="item-wrapper">
+                <div class="item no-margin">
+                    <span>Pengeluaran Non Operasional</span>
+                    <b id="non">Rp0</b>
+                </div>
+            </div>
+
+            <div class="info" id="infoBoxUsaha">
+                <b>Analisis Perhitungan Keuangan</b>
+                <p id="analisaUsaha"></p>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: USAHA KELUARGA -->
+    <div id="tab-keluarga" class="tab-content">
+        <div class="form-group">
+            <label>Total Pendapatan Keluarga Sebulan</label>
+            <input type="number" id="pendapatanKeluarga" inputmode="numeric" placeholder="Contoh: 2500000">
+        </div>
+
+        <div class="form-group">
+            <label>Pengeluaran Listrik Sebulan</label>
+            <input type="number" id="listrikKeluarga" inputmode="numeric" placeholder="Contoh: 300000">
+        </div>
+
+        <button class="btn-hitung" onclick="hitungKeluarga()">Hitung Keuangan Keluarga</button>
+
+        <div class="result" id="hasilKeluarga">
+            <div class="total success-gradient">
+                <small>Sisa Pendapatan Dalam Sebulan</small>
+                <h2 id="sisaKeluargaDisplay">Rp0</h2>
+            </div>
+            
+            <div class="item-wrapper" style="background: #f0f9ff; border-color: #e0f2fe;">
+                <div class="item no-margin">
+                    <span id="labelInternet" style="color: #0284c7; font-weight: 600;">Alokasi Internet / Bulan (6% dari Non-Makan)</span>
+                    <b id="internetDisplay" style="color: #0284c7;">Rp0</b>
+                </div>
+            </div>
+
+            <div class="item-wrapper" style="background: #fffbfe; border-color: #f5e6fe;">
+                <div class="item no-margin">
+                    <span id="labelMakanMinggu" style="color: #7c3aed; font-weight: 600;">Pengeluaran Makan / 1 Minggu (40%)</span>
+                    <b id="makanMingguDisplay" style="color: #7c3aed;">Rp0</b>
+                </div>
+            </div>
+
+            <div class="item-wrapper" style="background: #f0fdf4; border-color: #dcfce7;">
+                <div class="item no-margin">
+                    <span style="color: #16a34a; font-weight: 600;">pengeluaran non-makan sebulan</span>
+                    <b id="nonMakanDisplay" style="color: #16a34a;">Rp0</b>
+                </div>
+            </div>
+            
+            <div class="item-wrapper">
+                <div class="item no-margin">
+                    <span>pengeluaran makan sebulan</span>
+                    <b id="makanBulanDisplay">Rp0</b>
+                </div>
+            </div>
+
+            <div class="info">
+                <b>Analisis Alokasi Keluarga</b>
+                <p id="analisaKeluarga"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Navigasi Tab
+function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    
+    if(tabName === 'usaha') {
+        document.getElementById('tab-usaha').classList.add('active');
+        event.currentTarget.classList.add('active');
+    } else {
+        document.getElementById('tab-keluarga').classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+}
+
+function rupiah(x){
+    if (x < 0) {
+        return "- Rp " + Math.abs(Math.round(x)).toLocaleString("id-ID");
+    }
+    return "Rp " + Math.round(x).toLocaleString("id-ID");
+}
+
+// Logika Tab Usaha
+function hitungUsaha(){
+    let labaInput = parseFloat(document.getElementById("laba").value);
+
+    if(isNaN(labaInput) || labaInput <= 0){
+        alert("Masukkan laba harian yang valid!");
+        return;
+    }
+
+    let jenis = document.getElementById("jenis").value;
+    let omzet = 0;
+    let produksiPersen = 0;
+    let pembelianPersen = 0;
+    let operasionalPersen = 0;
+    let nonPersen = 0;
+    let margin = 0;
+
+    if(jenis == "Produksi"){
+        margin = 28; omzet = labaInput / 0.28;
+        produksiPersen = 38; operasionalPersen = 24; nonPersen = 10;
+    } else if(jenis == "Pedagang"){
+        margin = 25; omzet = labaInput / 0.25;
+        pembelianPersen = 60; operasionalPersen = 10; nonPersen = 5;
+    } else if(jenis == "Jasa"){
+        margin = 40; omzet = labaInput / 0.40;
+        produksiPersen = 2; operasionalPersen = 48; nonPersen = 10;
+    } else if(jenis == "Pertanian"){
+        margin = 30; omzet = labaInput / 0.30;
+        produksiPersen = 42; operasionalPersen = 18; nonPersen = 10;
+    } else {
+        margin = 26; omzet = labaInput / 0.26;
+        produksiPersen = 46; operasionalPersen = 18; nonPersen = 10;
+    }
+
+    const omzetTahun = omzet * 360;
+    const produksi = omzetTahun * produksiPersen / 100;
+    const pembelian = omzetTahun * pembelianPersen / 100;
+    const operasional = omzetTahun * operasionalPersen / 100;
+    const non = omzetTahun * nonPersen / 100;
+    
+    const labaKotorTahun = omzetTahun * margin / 100;
+    const jmlKaryawan = parseInt(document.getElementById("karyawan").value) || 0;
+    const gajiPerBulan = parseFloat(document.getElementById("gaji").value) || 0;
+    const totalBebanGajiTahun = jmlKaryawan * gajiPerBulan * 12;
+    
+    const labaBersihRiilTahun = labaKotorTahun - totalBebanGajiTahun;
+
+    const resultDiv = document.getElementById("hasilUsaha");
+    const totalBox = document.getElementById("totalBoxUsaha");
+    const infoBox = document.getElementById("infoBoxUsaha");
+    
+    resultDiv.style.display = "block";
+    
+    document.getElementById("omzet").innerHTML = rupiah(omzetTahun);
+    document.getElementById("produksi").innerHTML = rupiah(produksi);
+    document.getElementById("beli").innerHTML = rupiah(pembelian);
+    document.getElementById("operasional").innerHTML = rupiah(operasional);
+    document.getElementById("non").innerHTML = rupiah(non);
+    document.getElementById("gajiTotal").innerHTML = rupiah(totalBebanGajiTahun);
+    document.getElementById("labaBersihRiilDisplay").innerHTML = rupiah(labaBersihRiilTahun);
+
+    if (labaBersihRiilTahun < 0) {
+        totalBox.classList.add("warning");
+        infoBox.classList.add("danger-info");
+        document.getElementById("labaTitle").innerHTML = "Estimasi Kerugian Tahunan";
+    } else {
+        totalBox.classList.remove("warning");
+        infoBox.classList.remove("danger-info");
+        document.getElementById("labaTitle").innerHTML = "Estimasi Laba Bersih Tahunan";
+    }
+
+    if(window.myPie){ window.myPie.destroy(); }
+    const ctx = document.getElementById('pieChart').getContext('2d');
+    const chartLaba = labaBersihRiilTahun < 0 ? 0 : labaBersihRiilTahun;
+
+    window.myPie = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Produksi', 'Pembelian', 'Operasional', 'Non Op', 'Gaji', 'Laba Bersih'],
+            datasets: [{
+                data: [produksi, pembelian, operasional, non, totalBebanGajiTahun, chartLaba],
+                backgroundColor: ['#38bdf8', '#fb923c', '#818cf8', '#94a3b8', '#ef4444', '#34d399'],
+                borderWidth: 1.5,
+                borderColor: '#ffffff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { boxWidth: 10, padding: 10, font: { family: "'Plus Jakarta Sans', sans-serif", size: 10 } }
+                }
+            }
+        }
+    });
+
+    let analisisTeks = `Jenis Usaha <b>${jenis}</b> <br> Menghasilkan Total Pendapatan Kotor <b>${rupiah(omzetTahun)} / tahun</b><br>`;
+    if (labaBersihRiilTahun < 0) {
+        analisisTeks += `<span style="font-weight: bold;">⚠️ Evaluasi Struktur Biaya:</span><br>` +
+                        `Beban total gaji karyawan <b>${rupiah(totalBebanGajiTahun)}/tahun</b> melebihi profit usaha. ` +
+                        `Potensi defisit/kerugian sebesar <b>${rupiah(labaBersihRiilTahun)} / tahun</b>. Perlu evaluasi efisiensi staf atau menaikkan margin penjualan.`;
+    } else {
+        analisisTeks += `Pendapatan Bersih : <b>${rupiah(labaBersihRiilTahun)} / tahun</b><br><br>` +
+                        `Struktur finansial terpantau aman dan sehat karena laba harian mampu menutup beban operasional dengan sisa margin yang baik.`;
+    }
+    document.getElementById("analisaUsaha").innerHTML = analisisTeks;
+    
+    setTimeout(() => {
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 300);
+}
+
+// Logika Tab Keluarga (DENGAN KONDISI TRASHOLD 3 JUTA)
+function hitungKeluarga() {
+    let pendapatan = parseFloat(document.getElementById("pendapatanKeluarga").value);
+    let listrik = parseFloat(document.getElementById("listrikKeluarga").value);
+
+    if(isNaN(pendapatan) || pendapatan <= 0 || isNaN(listrik) || listrik < 0) {
+        alert("Masukkan nominal pendapatan dan listrik yang valid!");
+        return;
+    }
+
+    // Variabel konfigurasi persentase dinamis
+    let p_makan, p_nonMakan, p_internet;
+
+    // Cek Kondisi Pendapatan
+    if (pendapatan < 2000000) {
+        p_makan = 0.60;     // 60%
+        p_nonMakan = 0.20;  // 30%
+        p_internet = 0.15;  // 15%
+        document.getElementById("labelMakanMinggu").innerHTML = "pengeluaran makan seminggu";
+        document.getElementById("labelInternet").innerHTML = "pengeluaran internet sebulan";
+    } else {
+        p_makan = 0.40;     // 40%
+        p_nonMakan = 0.30;  // 30%
+        p_internet = 0.25;  // 25%
+        document.getElementById("labelMakanMinggu").innerHTML = "pengeluaran makan seminggu";
+        document.getElementById("labelInternet").innerHTML = "pengeluaran internet sebulan";
+    }
+
+    // Eksekusi Rumus Matematika
+    let makanMinggu = (pendapatan * p_makan) / 4;
+    let makanBulan = makanMinggu * 4; 
+    let nonMakan = (pendapatan - listrik) * p_nonMakan + listrik;
+    let internet = nonMakan * p_internet;
+    let sisaKeluarga = pendapatan - listrik - makanBulan - nonMakan;
+    let nonMakanYear = nonMakan * 12;
+
+    // Tampilkan data ke UI
+    const resultDiv = document.getElementById("hasilKeluarga");
+    resultDiv.style.display = "block";
+
+    document.getElementById("sisaKeluargaDisplay").innerHTML = rupiah(sisaKeluarga);
+    document.getElementById("makanMingguDisplay").innerHTML = rupiah(makanMinggu);
+    document.getElementById("makanBulanDisplay").innerHTML = rupiah(nonMakanYear);
+    document.getElementById("nonMakanDisplay").innerHTML = rupiah(nonMakan);
+    document.getElementById("internetDisplay").innerHTML = rupiah(internet);
+
+    // Kustomisasi teks analisis berdasarkan skema yang aktif
+    let skemaTeks = pendapatan < 3000000 ? 
+        `<span style="color: #ef4444; font-weight: bold;">[Skema Pendapatan &lt; 3 Juta Aktif]</span>` : 
+        `<span style="color: #10b981; font-weight: bold;">[Skema Standar Aktif]</span>`;
+
+    let analisisTeks = `<br>Dari total pendapatan <b>${rupiah(pendapatan)} / bulan</b> biaya listrik sebesar <b>${rupiah(listrik)} / bulan</b> Biaya makan seminggu <b>${rupiah(makanMinggu)} / minggu</b><br>` +
+                        `Pengeluaran non-makan <b>${rupiah(nonMakan)} / bulan</b> Biaya internet senilai <b>${rupiah(internet)} / bulan</b><br><br>` +
+                        `Sisa dana keluarga adalah sebesar <b>${rupiah(sisaKeluarga)} / bulan</b>`;
+    
+    document.getElementById("analisaKeluarga").innerHTML = analisisTeks;
+
+    setTimeout(() => {
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 300);
+}
+</script>
+
+</body>
+</html>
